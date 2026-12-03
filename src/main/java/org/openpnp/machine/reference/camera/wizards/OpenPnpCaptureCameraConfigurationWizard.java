@@ -208,7 +208,26 @@ public class OpenPnpCaptureCameraConfigurationWizard extends AbstractConfigurati
                 lblDevice = new JLabel(Translations.getString("OpenPnpCaptureCameraConfigurationWizard.DevicePanel.DeviceLabel.text")); //$NON-NLS-1$
                 panelGeneral.add(lblDevice, "2, 2, right, default");
                 
-                        deviceCb = new JComboBox();
+
+                                deviceCb = new JComboBox();
+                        deviceCb.setRenderer(new javax.swing.DefaultListCellRenderer() {
+                            @Override
+                            public java.awt.Component getListCellRendererComponent(
+                                    javax.swing.JList<?> list, Object value, int index,
+                                    boolean isSelected, boolean cellHasFocus) {
+                                Object displayValue = value;
+                                if (value instanceof CaptureDevice) {
+                                    CaptureDevice device = (CaptureDevice) value;
+                                    String id = device.getUniqueId();
+                                    if (id != null && !id.isEmpty()) {
+                                        displayValue = id;
+                                    }
+                                }
+                                return super.getListCellRendererComponent(
+                                        list, displayValue, index, isSelected, cellHasFocus);
+                            }
+                        });
+    
                         panelGeneral.add(deviceCb, "4, 2");
                         
                                 lblFormat = new JLabel(Translations.getString("OpenPnpCaptureCameraConfigurationWizard.DevicePanel.FormatLabel.text")); //$NON-NLS-1$"
